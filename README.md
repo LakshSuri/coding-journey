@@ -1,10 +1,10 @@
 # Coding Journey
 
-A portfolio documenting the study and application of programming, mathematics, computational finance, numerical methods, statistics, and software engineering.
+The central portfolio hub documenting the study and application of programming, mathematics, computational finance, numerical methods, statistics, and software engineering.
 
 The portfolio develops progressively from foundational mathematical applications toward integrated quantitative research infrastructure.
 
-**[GitHub Portfolio](https://github.com/LakshSuri) · [Derivatives Pricing Laboratory](https://github.com/LakshSuri/derivatives-pricing-lab) · [Finance Calculator](https://github.com/LakshSuri/finance-calculator) · [Monte Carlo Simulator](https://github.com/LakshSuri/monte-carlo-simulator)**
+**[GitHub Profile](https://github.com/LakshSuri) · [Finance Calculator](https://github.com/LakshSuri/finance-calculator) · [Derivatives Pricing Laboratory](https://github.com/LakshSuri/derivatives-pricing-lab) · [Monte Carlo Simulator](https://github.com/LakshSuri/monte-carlo-simulator)**
 
 ## Overview
 
