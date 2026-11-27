@@ -6,6 +6,19 @@ The portfolio develops progressively from foundational mathematical applications
 
 **[GitHub Profile](https://github.com/LakshSuri) · [Finance Calculator](https://github.com/LakshSuri/finance-calculator) · [Derivatives Pricing Laboratory](https://github.com/LakshSuri/derivatives-pricing-lab) · [Monte Carlo Simulator](https://github.com/LakshSuri/monte-carlo-simulator)**
 
+## Interactive portfolio
+
+The browser portfolio brings the three projects together in one interactive workspace. Rotate a parametric torus knot, explore compound growth and option prices, inspect the simulated distribution of investment balances, or compare four estimators against the pricing laboratory’s measured results. Each model workspace supports keyboard inspection, chart replay, a data table and CSV export. Reduced-motion preferences are respected.
+
+With Node.js 22.12 or later, run the following commands from the repository root.
+
+```bash
+npm ci
+npm run dev
+```
+
+Use `npm run build` for the production site in `dist/`. The browser reads compact model outputs generated from the Python repositories. To reproduce them, place the three project checkouts beside this repository and run `python3 tools/export_models.py`. The growth chart scales the exported unit-principal and unit-deposit curves to the selected monthly deposit. The pricing chart uses European option values at a $100 strike. The Monte Carlo study uses 1,200 paths for each of three fixed seeds.
+
 ## Overview
 
 | Stable Software Releases | Recorded Passing Tests Across Released Projects | Public Research Applications |
