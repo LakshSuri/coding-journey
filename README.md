@@ -1,11 +1,233 @@
-# Coding journey
+# Coding Journey
 
-I'm learning Python and quantitative finance. These projects explore three different questions about money and uncertainty.
+A portfolio documenting the study and application of programming, mathematics, computational finance, numerical methods, statistics, and software engineering.
 
-| Question | Project |
-| --- | --- |
-| How much does a fixed monthly contribution grow at a constant rate? | [Finance Calculator](https://github.com/LakshSuri/finance-calculator) |
-| How much can ending values differ when annual returns vary? | [Monte Carlo Investment Simulator](https://github.com/LakshSuri/monte-carlo-simulator) |
-| How do spot price, time, and volatility affect an option's price? | [Black–Scholes Options Pricing Lab](https://github.com/LakshSuri/black-scholes-options-lab) |
+The portfolio develops progressively from foundational mathematical applications toward integrated quantitative research infrastructure.
 
-Each project has its own code and run instructions.
+**[GitHub Portfolio](https://github.com/LakshSuri) · [Derivatives Pricing Laboratory](https://github.com/LakshSuri/derivatives-pricing-lab) · [Finance Calculator](https://github.com/LakshSuri/finance-calculator) · [Monte Carlo Simulator](https://github.com/LakshSuri/monte-carlo-simulator)**
+
+## Overview
+
+| Stable Software Releases | Recorded Passing Tests Across Released Projects | Public Research Applications |
+|:---:|:---:|:---:|
+| 2 | 534 | 1 |
+
+These metrics summarize the recorded validation results and published applications of the current portfolio.
+
+## Contents
+
+- [Project Portfolio](#project-portfolio)
+- [Research Applications](#research-applications)
+- [Mathematical Foundations](#mathematical-foundations)
+- [Technical Framework](#technical-framework)
+- [Engineering Standards](#engineering-standards)
+- [Development Roadmap](#development-roadmap)
+- [Learning Objectives](#learning-objectives)
+- [Portfolio Organization](#portfolio-organization)
+- [Development Transparency](#development-transparency)
+
+## Project Portfolio
+
+### Finance Calculator
+
+A financial mathematics laboratory for compound growth, periodic contributions, present value, purchasing power, and deterministic scenario analysis.
+
+| Component | Capabilities |
+|---|---|
+| Mathematical engine | Compound accumulation, annuities, discounting, and rate conversion |
+| Scenario analytics | Growth and inflation sensitivity |
+| Application interfaces | Command-line and interactive web applications |
+| Visualizations | Eight standalone analytical chart types |
+| Validation | 225 recorded passing tests |
+| Stable release | v1.0.0 |
+
+**[Repository](https://github.com/LakshSuri/finance-calculator) · [Documentation](https://github.com/LakshSuri/finance-calculator/blob/main/README.md) · [Example Dataset](https://github.com/LakshSuri/finance-calculator/tree/main/examples) · [Release](https://github.com/LakshSuri/finance-calculator/releases/tag/v1.0.0)**
+
+### Derivatives Pricing Laboratory
+
+A computational finance laboratory for option valuation, numerical approximation, stochastic simulation, variance reduction, and sensitivity analysis.
+
+| Component | Capabilities |
+|---|---|
+| Analytical valuation | Black-Scholes-Merton model |
+| Numerical valuation | Cox-Ross-Rubinstein binomial model |
+| Stochastic methods | Four Monte Carlo estimators |
+| Sensitivity analysis | Analytical and numerical option Greeks |
+| Numerical inversion | Implied volatility calculations |
+| Research | Five computational studies |
+| Experimental observations | 2,958 |
+| Validation | 309 recorded passing tests |
+| Stable release | v1.1.0 |
+
+**[Repository](https://github.com/LakshSuri/derivatives-pricing-lab) · [Live Application](https://derivatives-research-lab.streamlit.app) · [Technical Report](https://github.com/LakshSuri/derivatives-pricing-lab/blob/main/research/technical_report.md) · [Research Data](https://github.com/LakshSuri/derivatives-pricing-lab/tree/main/results/data) · [Release](https://github.com/LakshSuri/derivatives-pricing-lab/releases/tag/v1.1.0)**
+
+### Monte Carlo Simulator
+
+A foundational simulation project organized around numerical simulation, analytical processing, visualization, and automated testing.
+
+The repository is intended to evolve into a broader stochastic simulation and computational research laboratory.
+
+**[Repository](https://github.com/LakshSuri/monte-carlo-simulator) · [Documentation](https://github.com/LakshSuri/monte-carlo-simulator/blob/main/README.md)**
+
+## Research Applications
+
+| Application | Availability |
+|---|---|
+| Derivatives Pricing Laboratory | [Public Application](https://derivatives-research-lab.streamlit.app) |
+| Finance Calculator | Local Streamlit application |
+| Monte Carlo Simulator | Local Python application |
+
+Public applications use hypothetical model parameters for educational and computational research.
+
+## Mathematical Foundations
+
+The portfolio explores mathematical concepts through computational implementations and numerical experiments.
+
+| Mathematical Area | Applications |
+|---|---|
+| Algebra and exponential functions | Compound accumulation and discounting |
+| Probability theory | Monte Carlo estimation |
+| Statistics | Sampling uncertainty and variance reduction |
+| Calculus | Option sensitivities and numerical differentiation |
+| Numerical analysis | Convergence, stability, and approximation |
+| Financial mathematics | Derivatives valuation and cash-flow modeling |
+
+Future development will extend these foundations into stochastic processes, optimization, multivariate statistics, and quantitative risk analysis.
+
+## Technical Framework
+
+| Technology | Application |
+|---|---|
+| Python | Mathematical modeling and software development |
+| NumPy | Numerical computing |
+| pandas | Structured data analysis |
+| Matplotlib | Scientific and analytical visualization |
+| Plotly | Interactive visualization |
+| Streamlit | Interactive research applications |
+| pytest | Automated software validation |
+| Git | Version control |
+| GitHub Actions | Continuous integration |
+| CodeQL | Static security analysis |
+| Dependabot | Dependency maintenance |
+
+## Engineering Standards
+
+Released software projects follow a consistent engineering framework.
+
+### Software Architecture
+
+- Modular computational engines
+- Separation of mathematical and presentation logic
+- Reusable analytical functions
+- Structured application interfaces
+- Explicit input validation
+- Version-pinned dependencies
+
+### Validation
+
+- Automated unit testing
+- Numerical boundary-condition testing
+- Mathematical consistency checks
+- Reproducible computational experiments
+- Continuous integration
+- Dependency compatibility verification
+
+### Documentation
+
+- Mathematical equations and model assumptions
+- Installation and execution instructions
+- Software architecture descriptions
+- Reproducible example datasets
+- Documented limitations
+- Versioned software releases
+
+### Repository Security
+
+- Restricted continuous integration permissions
+- Automated dependency maintenance
+- Static security analysis
+- Credential exclusions
+- Main branch protection
+- Vulnerability reporting policies
+
+Specific engineering controls depend on the architecture and requirements of each repository.
+
+## Development Roadmap
+
+| Project | Primary Research Area | Status |
+|---|---|---|
+| Finance Calculator | Financial mathematics | Stable release |
+| Derivatives Pricing Laboratory | Derivatives valuation | Stable release |
+| Stochastic Volatility Laboratory | Stochastic volatility modeling | Planned |
+| Monte Carlo Research Laboratory | Stochastic simulation | Existing foundation |
+| Portfolio Optimization Engine | Mathematical optimization | Planned |
+| Financial Risk Laboratory | Quantitative risk measurement | Planned |
+| Quantitative Factor Research | Statistical factor analysis | Planned |
+| Quantitative Research Platform | Integrated research infrastructure | Planned |
+
+Planned projects represent future development objectives rather than completed software.
+
+## Learning Objectives
+
+### Mathematical Development
+
+- Financial mathematics
+- Probability and statistics
+- Numerical methods
+- Stochastic processes
+- Linear algebra
+- Mathematical optimization
+
+### Computational Development
+
+- Modular software design
+- Scientific computing
+- Statistical simulation
+- Algorithmic efficiency
+- Numerical stability
+- Experimental reproducibility
+
+### Research Development
+
+- Mathematical model evaluation
+- Computational benchmarking
+- Sensitivity analysis
+- Assumption testing
+- Technical documentation
+- Interpretation of numerical results
+
+## Portfolio Organization
+
+```mermaid
+flowchart TD
+    A[Mathematical Foundations] --> B[Finance Calculator]
+    A --> C[Derivatives Pricing Laboratory]
+    A --> D[Monte Carlo Simulator]
+
+    C -.-> E[Stochastic Volatility Laboratory]
+    D -.-> F[Monte Carlo Research Laboratory]
+
+    A -.-> G[Portfolio Optimization Engine]
+    A -.-> H[Financial Risk Laboratory]
+    A -.-> I[Quantitative Factor Research]
+
+    E -.-> J[Quantitative Research Platform]
+    F -.-> J
+    G -.-> J
+    H -.-> J
+    I -.-> J
+```
+
+Solid connections represent existing projects. Dashed connections represent planned development pathways.
+
+## Development Transparency
+
+Individual repositories preserve their version-controlled development histories, technical documentation, recorded testing results, and published releases where applicable.
+
+Portfolio metrics represent recorded results and may change as individual projects evolve.
+
+Mathematical models and research applications are developed for educational and computational analysis. They do not guarantee real-world financial outcomes.
+
+---
+
+Coding Journey | Mathematics, Computational Finance and Software Engineering
