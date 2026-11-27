@@ -1,0 +1,43 @@
+/* Additive editorial directory; shares the original site's type and color system. */
+.portfolio-directory { background: var(--paper); color: var(--ink); padding: clamp(3rem, 7vw, 7rem) 0; border-top: 1px solid #d5d1c5; }
+.directory-intro { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); align-items: end; gap: clamp(1rem, 5vw, 5rem); margin-bottom: 2rem; }
+.directory-intro h2 { font-family: var(--display); font-weight: 700; font-size: clamp(3rem, 6.8vw, 6.4rem); line-height: .91; letter-spacing: -.025em; margin-top: .8rem; }
+.directory-intro h2 em { font: italic 400 1em/.91 var(--serif); color: var(--copper); }
+.directory-intro > p { color: #4c4d44; max-width: 35ch; font-size: .99rem; }
+.directory-sync { color: #55564e; font: .72rem/1.5 var(--mono); margin-bottom: 1rem; }
+.directory-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid #aaa79b; }
+.directory-list > li { border-bottom: 1px solid #c8c5b9; }
+.directory-row { display: grid; grid-template-columns: 3rem minmax(0, 1fr) minmax(9rem, .55fr) 2.8rem; align-items: center; gap: clamp(.6rem, 2vw, 2rem); min-height: 6.1rem; padding: .9rem .4rem; transition: background-color .2s ease; }
+.directory-list > li:focus-within .directory-row, .directory-row:hover { background: #e8e5db; }
+.directory-number { font: .84rem var(--mono); color: var(--copper); }
+.directory-name h3 { font: 700 clamp(1.45rem, 2.4vw, 2.25rem)/1.03 var(--display); letter-spacing: -.015em; }
+.directory-name > span, .directory-state > span { display: block; font-size: .8rem; color: #4c4d44; margin-top: .3rem; }
+.directory-direct { display: inline-block; margin-top: .4rem; font-size: .8rem; font-weight: 600; color: var(--copper); }
+.directory-state > .directory-version { font: .72rem var(--mono); color: var(--copper); }
+.directory-toggle { border: 1px solid #a9a69a; width: 2.65rem; height: 2.65rem; border-radius: 50%; font-size: 1.5rem; line-height: 1; transition: background-color .2s, color .2s; }
+.directory-toggle:hover, .directory-toggle[aria-expanded="true"] { background: var(--ink); color: var(--cream); }
+.directory-detail { padding: .3rem 1rem 1.5rem 3.9rem; max-width: 80rem; }
+.directory-detail[hidden] { display: none; }
+.directory-detail > p { max-width: 73ch; color: #4c4d44; font-size: .92rem; }
+.directory-links { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.35rem; margin-top: 1rem; font-size: .86rem; font-weight: 600; }
+.directory-links a { text-decoration: underline; text-decoration-color: #a6a396; }
+.directory-links a:hover { text-decoration-color: var(--copper); color: var(--copper); }
+.directory-links .directory-primary { padding: .55rem .8rem; background: var(--ink); color: var(--cream); text-decoration: none; }
+.directory-links .directory-primary:hover { background: var(--copper); color: white; }
+.directory-detail .directory-note { margin-top: .8rem; font-size: .78rem; }
+.directory-end { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .8rem; margin-top: 1.3rem; font: .75rem/1.5 var(--mono); color: #55564e; }
+.portfolio-credit { font: .74rem/1.45 var(--mono); color: #c4c2b8; }
+.brand img { object-fit: cover; }
+@media (prefers-reduced-motion: no-preference) { .directory-detail:not([hidden]) { animation: directory-enter .23s ease-out both; } @keyframes directory-enter { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } } }
+@media (max-width: 680px) {
+  .mast .nav { height: auto; min-height: 4rem; padding-block: .75rem; flex-wrap: wrap; gap: .65rem; }
+  .mast .nav nav { flex-wrap: wrap; gap: .65rem; }
+  .directory-intro { grid-template-columns: minmax(0,1fr); }
+  .directory-row { grid-template-columns: 1.8rem minmax(0,1fr) 2.65rem; min-height: 5.7rem; gap: .35rem .65rem; }
+  .directory-number { grid-column: 1; grid-row: 1 / 3; }
+  .directory-name { grid-column: 2; grid-row: 1; }
+  .directory-state { grid-column: 2; grid-row: 2; }
+  .directory-toggle { grid-column: 3; grid-row: 1 / 3; }
+  .directory-detail { padding-left: 2.45rem; }
+  .portfolio-credit { flex-basis: 100%; }
+}

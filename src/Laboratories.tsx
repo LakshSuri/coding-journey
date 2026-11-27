@@ -169,8 +169,8 @@ export default function Laboratories() {
             The <em>laboratories.</em>
           </h2>
           <p>
-            Pick a project and change one assumption. Each chart uses results
-            from its Python model.
+            Explore selected experiments based on Python model outputs. For full
+            applications, documentation and the development roadmap, see the <a href="#projects">project directory</a>.
           </p>
         </div>
         <div className="lab-tabs" role="tablist" aria-label="Research project">
@@ -285,7 +285,12 @@ export default function Laboratories() {
               </a>
               {active === "derivatives" && (
                 <a href="https://derivatives-research-lab.streamlit.app">
-                  Full pricing lab
+                  Launch full pricing lab
+                </a>
+              )}
+              {active !== "derivatives" && (
+                <a href={"https://github.com/LakshSuri/" + project.repo + "#readme"}>
+                  Full project & local run instructions
                 </a>
               )}
             </div>

@@ -7,6 +7,7 @@ import "@fontsource/ibm-plex-mono/latin-400.css";
 import "@fontsource/instrument-serif/latin-400-italic.css";
 import Surface from "./Surface";
 import Laboratories from "./Laboratories";
+import PortfolioDirectory from "./PortfolioDirectory";
 import { research } from "./models";
 import "./style.css";
 
@@ -18,9 +19,17 @@ const source =
   "/derivatives-pricing-lab/blob/main/results/data/monte_carlo_summary.csv";
 
 function Brand() {
+  const [avatarAvailable, setAvatarAvailable] = useState(true);
   return (
     <a href="#top" className="brand" aria-label="Laksh Suri, back to top">
-      <img src="./mark.svg" alt="" width="34" height="34" />
+      <img
+        src={avatarAvailable ? "https://github.com/LakshSuri.png?size=160" : "./mark.svg"}
+        alt=""
+        width="34"
+        height="34"
+        referrerPolicy="no-referrer"
+        onError={() => setAvatarAvailable(false)}
+      />
       <span>
         Laksh Suri<span className="brand-dot">.</span>
       </span>
@@ -141,6 +150,7 @@ function App() {
           <Brand />
           <nav aria-label="Main navigation">
             <a href="#laboratories">Laboratories</a>
+            <a href="#projects">Projects</a>
             <a href="#field-note">Field note</a>
             <a href={github} className="github">
               <GitMark />
@@ -173,7 +183,7 @@ function App() {
         <div className="wrap metric-strip" aria-label="Portfolio at a glance">
           <div>
             <strong>03</strong>
-            <span>Research projects</span>
+            <span>Featured research projects</span>
           </div>
           <div>
             <strong>05</strong>
@@ -187,9 +197,11 @@ function App() {
       </div>
       <Laboratories />
       <FieldNote />
+      <PortfolioDirectory />
       <footer>
         <div className="wrap footer-inner">
           <Brand />
+          <p className="portfolio-credit">Maintained by Laksh Suri · Established 2026</p>
           <a href={github + "/coding-journey"}>Portfolio source</a>
           <a href="#top">Back to top</a>
         </div>
