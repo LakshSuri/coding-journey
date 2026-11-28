@@ -7,7 +7,7 @@ import "@fontsource/ibm-plex-mono/latin-400.css";
 import "@fontsource/instrument-serif/latin-400-italic.css";
 import Surface from "./Surface";
 import Laboratories from "./Laboratories";
-import PortfolioDirectory from "./PortfolioDirectory";
+import PortfolioDirectory, { usePortfolioMetadata } from "./PortfolioDirectory";
 import { research } from "./models";
 import "./style.css";
 
@@ -140,6 +140,7 @@ function FieldNote() {
   );
 }
 function App() {
+  const portfolio = usePortfolioMetadata();
   return (
     <>
       <a href="#laboratories" className="skip">
@@ -195,9 +196,9 @@ function App() {
           </div>
         </div>
       </div>
-      <Laboratories />
+      <Laboratories metadata={portfolio.metadata} />
       <FieldNote />
-      <PortfolioDirectory />
+      <PortfolioDirectory {...portfolio} />
       <footer>
         <div className="wrap footer-inner">
           <Brand />

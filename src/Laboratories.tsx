@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Plot from "./Plot";
+import { projectWebsite, type Metadata } from "./PortfolioDirectory";
 import {
   growthGraph,
   optionGraph,
@@ -103,7 +104,7 @@ function Choices<T extends string | number>({
     </div>
   );
 }
-export default function Laboratories() {
+export default function Laboratories({ metadata }: { metadata: Record<string, Metadata> }) {
   const [active, setActive] = useState<Project>(fromHash() ?? "finance");
   const [rate, setRate] = useState(7),
     [years, setYears] = useState(20),
@@ -150,6 +151,7 @@ export default function Laboratories() {
     document.getElementById("tab-" + names[i])?.focus();
   }
   const project = projects[active];
+  const website = projectWebsite(project.repo, metadata);
   const graph = useMemo(() => {
     if (active === "finance") return growthGraph(rate, years, monthly);
     if (active === "derivatives") return optionGraph(kind, months, vol);
@@ -283,12 +285,10 @@ export default function Laboratories() {
               <a href={"https://github.com/LakshSuri/" + project.repo}>
                 Project source
               </a>
-              {active === "derivatives" && (
-                <a href="https://derivatives-research-lab.streamlit.app">
-                  Launch full pricing lab
-                </a>
+              {website && (
+                <a href={website.href}>{website.label}</a>
               )}
-              {active !== "derivatives" && (
+              {!website && (
                 <a href={"https://github.com/LakshSuri/" + project.repo + "#readme"}>
                   Full project & local run instructions
                 </a>

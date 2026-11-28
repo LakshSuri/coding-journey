@@ -17,13 +17,13 @@ type Project = {
   features: string;
 };
 
-// This list is a curated roadmap, not an unrestricted list of account repositories.
+// Preserve the curated research sequence; discover additional public projects below.
 // Keep the display order independent of GitHub creation dates.
 const projects: Project[] = [
   { slug: "coding-journey", title: "Coding Journey", area: "Portfolio infrastructure", status: "Active portfolio", available: true, features: "Interactive experiments, source documentation, and research roadmap." },
   { slug: "finance-calculator", title: "Finance Calculator", area: "Financial mathematics", status: "Released · local full application", available: true, recordedRelease: "v1.0.0", demo: "finance", features: "Five workspaces: overview, growth, financial mathematics, scenarios, and methodology. Eight analytical chart types." },
   { slug: "derivatives-pricing-lab", title: "Derivatives Pricing Laboratory", area: "Numerical valuation", status: "Released · public application", available: true, recordedRelease: "v1.1.0", demo: "derivatives", application: "https://derivatives-research-lab.streamlit.app", features: "Seven workspaces, analytical and binomial valuation, Monte Carlo estimators, Greeks, implied volatility, pricing surfaces and research library." },
-  { slug: "stochastic-volatility-lab", title: "Stochastic Volatility Laboratory", area: "Stochastic processes", status: "Planned", features: "Volatility dynamics, model calibration and implied volatility surfaces (planned)." },
+  { slug: "stochastic-volatility-lab", title: "Stochastic Volatility Laboratory", area: "Stochastic processes", status: "In development", available: true, features: "Heston variance dynamics and stochastic simulation; pricing, calibration and volatility surfaces are under development." },
   { slug: "monte-carlo-simulator", title: "Monte Carlo Research Laboratory", area: "Numerical simulation", status: "Existing simulator · expansion planned", available: true, demo: "simulation", features: "Existing path simulation, summary statistics and visualizations. Broader stochastic research is planned." },
   { slug: "portfolio-optimization-engine", title: "Portfolio Optimization Engine", area: "Mathematical optimization", status: "Planned", features: "Constrained allocation, efficient frontiers and sensitivity analysis (planned)." },
   { slug: "financial-risk-lab", title: "Financial Risk Laboratory", area: "Risk measurement", status: "Planned", features: "Risk distributions, stress testing and scenario analysis (planned)." },
@@ -31,8 +31,17 @@ const projects: Project[] = [
   { slug: "quantitative-research-platform", title: "Quantitative Research Platform", area: "Integrated research infrastructure", status: "Planned flagship", features: "Integration of validated research engines into a unified workspace (planned)." },
 ];
 
-type Metadata = { release?: string | null; homepage?: string; pushed?: string };
-type GithubRepo = { name?: string; homepage?: unknown; pushed_at?: unknown };
+export type Metadata = { release?: string | null; homepage?: string; pushed?: string };
+type GithubRepo = { name?: string; homepage?: unknown; pushed_at?: unknown; description?: unknown; fork?: boolean; private?: boolean; archived?: boolean; owner?: { login?: string } };
+
+export function projectWebsite(slug: string, metadata: Record<string, Metadata>) {
+  if (slug === "coding-journey") return undefined;
+  const fallback = projects.find(p => p.slug === slug)?.application;
+  const href = safeHttps(metadata[slug]?.homepage) ?? safeHttps(fallback);
+  if (!href) return undefined;
+  const isApp = new URL(href).hostname.endsWith(".streamlit.app") || href === safeHttps(fallback);
+  return { href, label: isApp ? "Launch application" : "Project website", isApp };
+}
 
 function safeHttps(value: unknown): string | undefined {
   if (typeof value !== "string" || !value) return undefined;
@@ -43,8 +52,9 @@ function safeHttps(value: unknown): string | undefined {
   return undefined;
 }
 
-function usePortfolioMetadata() {
+export function usePortfolioMetadata() {
   const [metadata, setMetadata] = useState<Record<string, Metadata>>({});
+  const [additionalProjects, setAdditionalProjects] = useState<Project[]>([]);
   const [state, setState] = useState<"loading" | "live" | "partial" | "fallback">("loading");
   useEffect(() => {
     const controller = new AbortController();
@@ -53,6 +63,7 @@ function usePortfolioMetadata() {
     async function load() {
       const known: Record<string, Metadata> = {};
       let partial = false;
+      const additional: Project[] = [];
       try {
         // Fetch each curated repository independently. A private/nonexistent repo
         // is never linked merely because its slug appears in the roadmap.
@@ -78,7 +89,39 @@ function usePortfolioMetadata() {
             } else partial = true;
           } catch { partial = true; }
         }));
+        // Discover additional public repositories without treating forks or the
+        // special profile README repository as original coding projects.
+        try {
+          const curated = new Set(projects.map(p => p.slug.toLowerCase()));
+          const seen = new Set<string>();
+          for (let page = 1; page <= 10; page++) {
+            const response = await fetch(`https://api.github.com/users/${owner}/repos?type=owner&sort=full_name&per_page=100&page=${page}`, { signal: controller.signal });
+            if (!response.ok) throw new Error("Project discovery unavailable");
+            const rows = await response.json() as GithubRepo[];
+            if (!Array.isArray(rows)) throw new Error("Unexpected repository list");
+            for (const row of rows) {
+              const slug = row.name;
+              if (typeof slug !== "string" || !/^[a-zA-Z0-9_.-]+$/.test(slug) || row.private || row.fork || row.owner?.login?.toLowerCase() !== owner.toLowerCase()) continue;
+              const key = slug.toLowerCase();
+              if (key === owner.toLowerCase() || curated.has(key) || seen.has(key)) continue;
+              seen.add(key);
+              known[slug] = {
+                homepage: safeHttps(row.homepage),
+                pushed: typeof row.pushed_at === "string" ? row.pushed_at : undefined,
+              };
+              additional.push({
+                slug, title: slug.replace(/[-_]+/g, " ").replace(/\b\w/g, char => char.toUpperCase()),
+                area: "Additional public project", status: row.archived ? "Archived repository" : "Public repository",
+                available: true,
+                features: typeof row.description === "string" && row.description.trim() ? row.description : "Explore the source and documentation on GitHub.",
+              });
+            }
+            if (rows.length < 100) break;
+            if (page === 10) partial = true;
+          }
+        } catch { partial = true; }
         if (!mounted) return;
+        setAdditionalProjects(additional);
         setMetadata(known);
         setState(Object.keys(known).length ? (partial ? "partial" : "live") : "fallback");
       } finally { window.clearTimeout(timeout); }
@@ -86,7 +129,7 @@ function usePortfolioMetadata() {
     void load();
     return () => { mounted = false; controller.abort(); window.clearTimeout(timeout); };
   }, []);
-  return { metadata, state };
+  return { metadata, state, additionalProjects };
 }
 
 const descriptions = {
@@ -96,47 +139,48 @@ const descriptions = {
   fallback: "GitHub metadata is unavailable. Showing recorded portfolio information.",
 };
 
-export default function PortfolioDirectory() {
-  const { metadata, state } = usePortfolioMetadata();
+export default function PortfolioDirectory({ metadata, state, additionalProjects }: ReturnType<typeof usePortfolioMetadata>) {
   const [expanded, setExpanded] = useState<string | null>(null);
   return (
     <section className="portfolio-directory" id="projects" aria-labelledby="directory-title">
       <div className="wrap">
         <div className="directory-intro">
           <div>
-            <div className="eyebrow"><span className="short-rule" /> Project index / 01–09</div>
+            <div className="eyebrow"><span className="short-rule" /> Project index / 01–{String(projects.length + additionalProjects.length).padStart(2, "0")}</div>
             <h2 id="directory-title">The research <em>directory.</em></h2>
           </div>
           <p>Explore the full applications, inspect their source code, and follow the planned sequence of research. The experiments above are previews, not replacements for the complete software.</p>
         </div>
         <p className="directory-sync" role="status">{descriptions[state]}</p>
         <ol className="directory-list">
-          {projects.map((p, i) => {
+          {[...projects, ...additionalProjects].map((p, i) => {
             const data = metadata[p.slug];
             const available = p.available || Boolean(data);
             const release = data?.release === null ? undefined : (data?.release ?? p.recordedRelease);
-            const status = !p.available && data ? "Repository available · progress not verified" : p.slug === "finance-calculator" && data?.homepage ? "Released · project website listed" : p.status;
+            const website = projectWebsite(p.slug, metadata);
+            const status = !p.available && data ? "Repository available · progress not verified" : p.slug === "finance-calculator" && website ? "Released · website listed" : p.status;
             const open = expanded === p.slug;
             return (
               <li key={p.slug}>
                 <div className="directory-row">
                   <span className="directory-number" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                   <div className="directory-name"><h3>{p.title}</h3><span>{p.area}</span></div>
-                  <div className="directory-state"><span>{status}</span>{release && <span className="directory-version">{release}{data?.release === undefined ? " · recorded" : ""}</span>}{p.application && <a className="directory-direct" href={p.application}>Launch full application ↗</a>}{p.slug === "finance-calculator" && <a className="directory-direct" href={data?.homepage ?? `${github}/${p.slug}#readme`}>{data?.homepage ? "Project website ↗" : "Local run instructions ↗"}</a>}</div>
+                  <div className="directory-state"><span>{status}</span>{release && <span className="directory-version">{release}{data?.release === undefined ? " · recorded" : ""}</span>}{website && <a className="directory-direct" href={website.href}>{website.label} ↗</a>}{p.slug === "finance-calculator" && !website && <a className="directory-direct" href={`${github}/${p.slug}#readme`}>Local run instructions ↗</a>}</div>
                   <button className="directory-toggle" aria-expanded={open} aria-controls={`project-detail-${p.slug}`} onClick={() => setExpanded(open ? null : p.slug)} aria-label={`${open ? "Hide" : "Show"} ${p.title} details`}><span aria-hidden="true">{open ? "−" : "+"}</span></button>
                 </div>
                 <div className="directory-detail" id={`project-detail-${p.slug}`} hidden={!open}>
                   <p>{p.features}</p>
                   <div className="directory-links">
-                    {p.application && <a className="directory-primary" href={p.application}>Launch full application <span aria-hidden="true">↗</span></a>}
-                    {!p.application && data?.homepage && <a className="directory-primary" href={data.homepage}>Project website <span aria-hidden="true">↗</span></a>}
+                    {website && <a className="directory-primary" href={website.href}>{website.label} <span aria-hidden="true">↗</span></a>}
                     {p.demo && <a href={`#${p.demo}`}>Interactive preview <span aria-hidden="true">↑</span></a>}
                     {available && <a href={`${github}/${p.slug}`}>Repository <span aria-hidden="true">↗</span></a>}
                     {available && <a href={`${github}/${p.slug}#readme`}>Documentation <span aria-hidden="true">↗</span></a>}
                     {available && release && <a href={`${github}/${p.slug}/releases/tag/${encodeURIComponent(release)}`}>Release notes <span aria-hidden="true">↗</span></a>}
+                    {available && !release && p.slug !== "coding-journey" && <a href={`${github}/${p.slug}/releases`}>Release history <span aria-hidden="true">↗</span></a>}
+                    {p.slug === "derivatives-pricing-lab" && <a href={`${github}/${p.slug}/blob/main/research/technical_report.md`}>Technical report <span aria-hidden="true">↗</span></a>}
                     {!available && <span>Not yet published in this portfolio.</span>}
                   </div>
-                  {p.slug === "finance-calculator" && !data?.homepage && <p className="directory-note">The complete Streamlit application runs locally. Public hosting is not yet verified.</p>}
+                  {p.slug === "finance-calculator" && !website && <p className="directory-note">The complete Streamlit application runs locally. Public hosting is not yet verified.</p>}
                   {p.slug === "monte-carlo-simulator" && <p className="directory-note">The existing repository remains under its original name until its research upgrade.</p>}
                 </div>
               </li>
