@@ -4,11 +4,17 @@ The central portfolio hub documenting the study and application of programming, 
 
 The portfolio develops progressively from foundational mathematical applications toward integrated quantitative research infrastructure.
 
-**[GitHub Profile](https://github.com/LakshSuri) · [Finance Calculator](https://github.com/LakshSuri/finance-calculator) · [Derivatives Pricing Laboratory](https://github.com/LakshSuri/derivatives-pricing-lab) · [Monte Carlo Simulator](https://github.com/LakshSuri/monte-carlo-simulator)**
+**[Interactive Portfolio](https://lakshsuri.github.io/coding-journey/) · [GitHub Profile](https://github.com/LakshSuri) · [Finance Calculator](https://github.com/LakshSuri/finance-calculator) · [Derivatives Pricing Laboratory](https://github.com/LakshSuri/derivatives-pricing-lab) · [Stochastic Volatility Laboratory](https://github.com/LakshSuri/stochastic-volatility-lab) · [Monte Carlo Simulator](https://github.com/LakshSuri/monte-carlo-simulator)**
 
-## Interactive portfolio
+## Interactive Portfolio
 
-The browser portfolio brings the three projects together in one interactive workspace. Rotate a parametric torus knot, explore compound growth and option prices, inspect the simulated distribution of investment balances, or compare four estimators against the pricing laboratory’s measured results. Each model workspace supports keyboard inspection, chart replay, a data table and CSV export. Reduced-motion preferences are respected.
+The browser portfolio brings together interactive mathematical experiments, computational research, published applications, technical documentation, and project development milestones.
+
+Rotate a parametric torus knot, explore compound growth and option prices, inspect simulated distributions of investment balances, or compare four estimators against measured experimental results.
+
+Each interactive model workspace supports keyboard inspection, chart replay, data tables, and CSV export. Reduced-motion preferences are respected.
+
+### Local Development
 
 With Node.js 22.12 or later, run the following commands from the repository root.
 
@@ -17,15 +23,29 @@ npm ci
 npm run dev
 ```
 
-Use `npm run build` for the production site in `dist/`. The browser reads compact model outputs generated from the Python repositories. To reproduce them, place the three project checkouts beside this repository and run `python3 tools/export_models.py`. The growth chart scales the exported unit-principal and unit-deposit curves to the selected monthly deposit. The pricing chart uses European option values at a $100 strike. The Monte Carlo study uses 1,200 paths for each of three fixed seeds.
+Generate the production build using:
+
+```bash
+npm run build
+```
+
+The production site is generated in `dist/`.
+
+The browser reads compact model outputs generated from the Python repositories. To reproduce them, place the Finance Calculator, Derivatives Pricing Laboratory, and Monte Carlo Simulator repositories beside this repository and run:
+
+```bash
+python3 tools/export_models.py
+```
+
+The growth chart scales exported unit-principal and unit-deposit curves to the selected monthly deposit. The pricing chart uses European option values at a $100 strike. The Monte Carlo study uses 1,200 paths for each of three fixed seeds.
 
 ## Overview
 
-| Stable Software Releases | Recorded Passing Tests Across Released Projects | Public Research Applications |
+| Stable Software Releases | Recorded Tests Across Released Projects | Public Research Applications |
 |:---:|:---:|:---:|
-| 2 | 534 | 1 |
+| 3 | 675 | 3 |
 
-These metrics summarize the recorded validation results and published applications of the current portfolio.
+These metrics summarize the recorded validation coverage and published applications of the current portfolio.
 
 ## Contents
 
@@ -50,11 +70,12 @@ A financial mathematics laboratory for compound growth, periodic contributions, 
 | Mathematical engine | Compound accumulation, annuities, discounting, and rate conversion |
 | Scenario analytics | Growth and inflation sensitivity |
 | Application interfaces | Command-line and interactive web applications |
+| Interactive workspaces | Five |
 | Visualizations | Eight standalone analytical chart types |
 | Validation | 225 recorded passing tests |
 | Stable release | v1.0.0 |
 
-**[Repository](https://github.com/LakshSuri/finance-calculator) · [Documentation](https://github.com/LakshSuri/finance-calculator/blob/main/README.md) · [Example Dataset](https://github.com/LakshSuri/finance-calculator/tree/main/examples) · [Release](https://github.com/LakshSuri/finance-calculator/releases/tag/v1.0.0)**
+**[Repository](https://github.com/LakshSuri/finance-calculator) · [Live Application](https://finance-research-lab.streamlit.app/) · [Documentation](https://github.com/LakshSuri/finance-calculator/blob/main/README.md) · [Example Dataset](https://github.com/LakshSuri/finance-calculator/tree/main/examples) · [Release](https://github.com/LakshSuri/finance-calculator/releases/tag/v1.0.0)**
 
 ### Derivatives Pricing Laboratory
 
@@ -69,10 +90,37 @@ A computational finance laboratory for option valuation, numerical approximation
 | Numerical inversion | Implied volatility calculations |
 | Research | Five computational studies |
 | Experimental observations | 2,958 |
+| Interactive workspaces | Seven |
 | Validation | 309 recorded passing tests |
 | Stable release | v1.1.0 |
 
-**[Repository](https://github.com/LakshSuri/derivatives-pricing-lab) · [Live Application](https://derivatives-research-lab.streamlit.app) · [Technical Report](https://github.com/LakshSuri/derivatives-pricing-lab/blob/main/research/technical_report.md) · [Research Data](https://github.com/LakshSuri/derivatives-pricing-lab/tree/main/results/data) · [Release](https://github.com/LakshSuri/derivatives-pricing-lab/releases/tag/v1.1.0)**
+**[Repository](https://github.com/LakshSuri/derivatives-pricing-lab) · [Live Application](https://derivatives-research-lab.streamlit.app/) · [Technical Report](https://github.com/LakshSuri/derivatives-pricing-lab/blob/main/research/technical_report.md) · [Research Data](https://github.com/LakshSuri/derivatives-pricing-lab/tree/main/results/data) · [Release](https://github.com/LakshSuri/derivatives-pricing-lab/releases/tag/v1.1.0)**
+
+### Stochastic Volatility Laboratory
+
+A computational research laboratory investigating stochastic variance dynamics, numerical option valuation, implied volatility surfaces, and parameter calibration under the Heston model.
+
+| Component | Capabilities |
+|---|---|
+| Mathematical framework | Heston stochastic volatility model |
+| Variance dynamics | Stochastic variance simulation |
+| Numerical valuation | Fourier integration |
+| Simulation research | Monte Carlo pricing comparisons |
+| Volatility analysis | Implied volatility surface generation |
+| Parameter calibration | Bounded least-squares fitting of selected Heston parameters |
+| Payoff observations | 128 |
+| Experimental summary groups | 16 |
+| Recorded surface nodes | 21 |
+| Calibration studies | Two synthetic calibration cases |
+| Interactive workspaces | Seven |
+| Validation | 141 automated test cases |
+| Stable release | v1.0.1 |
+
+The interactive application includes variance dynamics, Fourier pricing, Monte Carlo comparisons, volatility surfaces, synthetic calibration, and a research library.
+
+Calibration experiments use hypothetical inputs. The interactive calibration demonstration estimates initial variance and correlation while holding the remaining model parameters fixed.
+
+**[Repository](https://github.com/LakshSuri/stochastic-volatility-lab) · [Live Application](https://stochastic-volatility-lab.streamlit.app/) · [Technical Report](https://github.com/LakshSuri/stochastic-volatility-lab/blob/main/research/technical_report.md) · [Documentation](https://github.com/LakshSuri/stochastic-volatility-lab/blob/main/README.md) · [Release](https://github.com/LakshSuri/stochastic-volatility-lab/releases/tag/v1.0.1)**
 
 ### Monte Carlo Simulator
 
@@ -86,8 +134,9 @@ The repository is intended to evolve into a broader stochastic simulation and co
 
 | Application | Availability |
 |---|---|
-| Derivatives Pricing Laboratory | [Public Application](https://derivatives-research-lab.streamlit.app) |
-| Finance Calculator | Local Streamlit application |
+| Finance Calculator | [Launch Application](https://finance-research-lab.streamlit.app/) |
+| Derivatives Pricing Laboratory | [Launch Application](https://derivatives-research-lab.streamlit.app/) |
+| Stochastic Volatility Laboratory | [Launch Application](https://stochastic-volatility-lab.streamlit.app/) |
 | Monte Carlo Simulator | Local Python application |
 
 Public applications use hypothetical model parameters for educational and computational research.
@@ -99,13 +148,16 @@ The portfolio explores mathematical concepts through computational implementatio
 | Mathematical Area | Applications |
 |---|---|
 | Algebra and exponential functions | Compound accumulation and discounting |
-| Probability theory | Monte Carlo estimation |
+| Probability theory | Monte Carlo estimation and stochastic simulation |
 | Statistics | Sampling uncertainty and variance reduction |
 | Calculus | Option sensitivities and numerical differentiation |
 | Numerical analysis | Convergence, stability, and approximation |
 | Financial mathematics | Derivatives valuation and cash-flow modeling |
+| Stochastic processes | Heston variance dynamics |
+| Fourier analysis | Characteristic functions and numerical option valuation |
+| Numerical optimization | Parameter calibration and least-squares fitting |
 
-Future development will extend these foundations into stochastic processes, optimization, multivariate statistics, and quantitative risk analysis.
+Future development will extend these foundations into portfolio optimization, multivariate statistics, quantitative risk analysis, and empirical factor research.
 
 ## Technical Framework
 
@@ -113,13 +165,18 @@ Future development will extend these foundations into stochastic processes, opti
 |---|---|
 | Python | Mathematical modeling and software development |
 | NumPy | Numerical computing |
+| SciPy | Numerical integration and optimization |
 | pandas | Structured data analysis |
 | Matplotlib | Scientific and analytical visualization |
 | Plotly | Interactive visualization |
 | Streamlit | Interactive research applications |
+| TypeScript | Portfolio application development |
+| React | Interactive user interfaces |
+| Vite | Frontend development and production builds |
 | pytest | Automated software validation |
 | Git | Version control |
 | GitHub Actions | Continuous integration |
+| GitHub Pages | Portfolio deployment |
 | CodeQL | Static security analysis |
 | Dependabot | Dependency maintenance |
 
@@ -171,14 +228,14 @@ Specific engineering controls depend on the architecture and requirements of eac
 |---|---|---|
 | Finance Calculator | Financial mathematics | Stable release |
 | Derivatives Pricing Laboratory | Derivatives valuation | Stable release |
-| Stochastic Volatility Laboratory | Stochastic volatility modeling | Planned |
+| Stochastic Volatility Laboratory | Stochastic volatility modeling | Stable release |
 | Monte Carlo Research Laboratory | Stochastic simulation | Existing foundation |
 | Portfolio Optimization Engine | Mathematical optimization | Planned |
 | Financial Risk Laboratory | Quantitative risk measurement | Planned |
 | Quantitative Factor Research | Statistical factor analysis | Planned |
 | Quantitative Research Platform | Integrated research infrastructure | Planned |
 
-Planned projects represent future development objectives rather than completed software.
+Planned projects represent future development objectives.
 
 ## Learning Objectives
 
@@ -217,7 +274,7 @@ flowchart TD
     A --> C[Derivatives Pricing Laboratory]
     A --> D[Monte Carlo Simulator]
 
-    C -.-> E[Stochastic Volatility Laboratory]
+    C --> E[Stochastic Volatility Laboratory]
     D -.-> F[Monte Carlo Research Laboratory]
 
     A -.-> G[Portfolio Optimization Engine]
