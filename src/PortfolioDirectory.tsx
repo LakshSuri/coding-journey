@@ -24,7 +24,7 @@ const projects: Project[] = [
   { slug: "finance-calculator", title: "Finance Calculator", area: "Financial mathematics", status: "Released · application link listed", available: true, recordedRelease: "v1.0.0", demo: "finance", application: "https://finance-research-lab.streamlit.app", features: "Five workspaces: overview, growth, financial mathematics, scenarios, and methodology. Eight analytical chart types." },
   { slug: "derivatives-pricing-lab", title: "Derivatives Pricing Laboratory", area: "Numerical valuation", status: "Released · public application", available: true, recordedRelease: "v1.1.0", demo: "derivatives", application: "https://derivatives-research-lab.streamlit.app", features: "Seven workspaces, analytical and binomial valuation, Monte Carlo estimators, Greeks, implied volatility, pricing surfaces and research library." },
   { slug: "stochastic-volatility-lab", title: "Stochastic Volatility Laboratory", area: "Stochastic processes", status: "Released · public application", available: true, recordedRelease: "v1.0.1", application: "https://stochastic-volatility-lab.streamlit.app/", features: "Seven workspaces covering Heston variance dynamics, stochastic simulation, option pricing, parameter calibration, volatility surfaces and numerical validation." },
-  { slug: "monte-carlo-simulator", title: "Monte Carlo Research Laboratory", area: "Numerical simulation", status: "Existing simulator · expansion planned", available: true, demo: "simulation", features: "Existing path simulation, summary statistics and visualizations. Broader stochastic research is planned." },
+  { slug: "monte-carlo-simulator", title: "Monte Carlo Research Laboratory", area: "Numerical simulation", status: "Released · public application", available: true, recordedRelease: "v1.0.0", demo: "simulation", application: "https://monte-carlo-research-lab.streamlit.app/", features: "Eight workspaces covering simulation, variance reduction, convergence, tail risk, jump diffusion, asset correlation and mean reversion." },
   { slug: "portfolio-optimization-engine", title: "Portfolio Optimization Engine", area: "Mathematical optimization", status: "Planned", features: "Constrained allocation, efficient frontiers and sensitivity analysis (planned)." },
   { slug: "financial-risk-lab", title: "Financial Risk Laboratory", area: "Risk measurement", status: "Planned", features: "Risk distributions, stress testing and scenario analysis (planned)." },
   { slug: "quantitative-factor-research", title: "Quantitative Factor Research", area: "Empirical statistics", status: "Planned", features: "Factor analysis, statistical validation and reproducible research (planned)." },
@@ -177,11 +177,10 @@ export default function PortfolioDirectory({ metadata, state, additionalProjects
                     {available && <a href={`${github}/${p.slug}#readme`}>Documentation <span aria-hidden="true">↗</span></a>}
                     {available && release && <a href={`${github}/${p.slug}/releases/tag/${encodeURIComponent(release)}`}>Release notes <span aria-hidden="true">↗</span></a>}
                     {available && !release && p.slug !== "coding-journey" && <a href={`${github}/${p.slug}/releases`}>Release history <span aria-hidden="true">↗</span></a>}
-                    {(p.slug === "derivatives-pricing-lab" || p.slug === "stochastic-volatility-lab") && <a href={`${github}/${p.slug}/blob/main/research/technical_report.md`}>Technical report <span aria-hidden="true">↗</span></a>}
+                    {(p.slug === "derivatives-pricing-lab" || p.slug === "stochastic-volatility-lab" || p.slug === "monte-carlo-simulator") && <a href={`${github}/${p.slug}/blob/main/research/technical_report.md`}>Technical report <span aria-hidden="true">↗</span></a>}
                     {!available && <span>Not yet published in this portfolio.</span>}
                   </div>
                   {p.slug === "finance-calculator" && !website && <p className="directory-note">The complete Streamlit application runs locally. Public hosting is not yet verified.</p>}
-                  {p.slug === "monte-carlo-simulator" && <p className="directory-note">The existing repository remains under its original name until its research upgrade.</p>}
                 </div>
               </li>
             );

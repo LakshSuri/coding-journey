@@ -4,7 +4,7 @@ The central portfolio hub documenting the study and application of programming, 
 
 The portfolio develops progressively from foundational mathematical applications toward integrated quantitative research infrastructure.
 
-**[Interactive Portfolio](https://lakshsuri.github.io/coding-journey/) · [GitHub Profile](https://github.com/LakshSuri) · [Finance Calculator](https://github.com/LakshSuri/finance-calculator) · [Derivatives Pricing Laboratory](https://github.com/LakshSuri/derivatives-pricing-lab) · [Stochastic Volatility Laboratory](https://github.com/LakshSuri/stochastic-volatility-lab) · [Monte Carlo Simulator](https://github.com/LakshSuri/monte-carlo-simulator)**
+**[Interactive Portfolio](https://lakshsuri.github.io/coding-journey/) · [GitHub Profile](https://github.com/LakshSuri) · [Finance Calculator](https://github.com/LakshSuri/finance-calculator) · [Derivatives Pricing Laboratory](https://github.com/LakshSuri/derivatives-pricing-lab) · [Stochastic Volatility Laboratory](https://github.com/LakshSuri/stochastic-volatility-lab) · [Monte Carlo Research Laboratory](https://github.com/LakshSuri/monte-carlo-simulator)**
 
 ## Interactive Portfolio
 
@@ -31,7 +31,7 @@ npm run build
 
 The production site is generated in `dist/`.
 
-The browser reads compact model outputs generated from the Python repositories. To reproduce them, place the Finance Calculator, Derivatives Pricing Laboratory, and Monte Carlo Simulator repositories beside this repository and run:
+The browser reads compact model outputs generated from the Python repositories. To reproduce them, place the Finance Calculator, Derivatives Pricing Laboratory, and Monte Carlo Research Laboratory repositories beside this repository and run:
 
 ```bash
 python3 tools/export_models.py
@@ -43,7 +43,7 @@ The growth chart scales exported unit-principal and unit-deposit curves to the s
 
 | Stable Software Releases | Recorded Tests Across Released Projects | Public Research Applications |
 |:---:|:---:|:---:|
-| 3 | 675 | 3 |
+| 4 | 818 | 4 |
 
 These metrics summarize the recorded validation coverage and published applications of the current portfolio.
 
@@ -122,13 +122,18 @@ Calibration experiments use hypothetical inputs. The interactive calibration dem
 
 **[Repository](https://github.com/LakshSuri/stochastic-volatility-lab) · [Live Application](https://stochastic-volatility-lab.streamlit.app/) · [Technical Report](https://github.com/LakshSuri/stochastic-volatility-lab/blob/main/research/technical_report.md) · [Documentation](https://github.com/LakshSuri/stochastic-volatility-lab/blob/main/README.md) · [Release](https://github.com/LakshSuri/stochastic-volatility-lab/releases/tag/v1.0.1)**
 
-### Monte Carlo Simulator
+### Monte Carlo Research Laboratory
 
-A foundational simulation project organized around numerical simulation, analytical processing, visualization, and automated testing.
+Compare three estimators against an analytical benchmark and explore how jumps, correlation and mean reversion affect simulated outcomes.
 
-The repository is intended to evolve into a broader stochastic simulation and computational research laboratory.
+| Component | Details |
+|---|---|
+| Stable release | v1.0.0 |
+| Application | Eight interactive workspaces |
+| Research | Six datasets and nine figures |
+| Validation | 143 recorded passing tests |
 
-**[Repository](https://github.com/LakshSuri/monte-carlo-simulator) · [Documentation](https://github.com/LakshSuri/monte-carlo-simulator/blob/main/README.md)**
+**[Repository](https://github.com/LakshSuri/monte-carlo-simulator) · [Live Application](https://monte-carlo-research-lab.streamlit.app/) · [Technical Report](https://github.com/LakshSuri/monte-carlo-simulator/blob/main/research/technical_report.md) · [Documentation](https://github.com/LakshSuri/monte-carlo-simulator#readme) · [Release](https://github.com/LakshSuri/monte-carlo-simulator/releases/tag/v1.0.0)**
 
 ## Research Applications
 
@@ -137,7 +142,7 @@ The repository is intended to evolve into a broader stochastic simulation and co
 | Finance Calculator | [Launch Application](https://finance-research-lab.streamlit.app/) |
 | Derivatives Pricing Laboratory | [Launch Application](https://derivatives-research-lab.streamlit.app/) |
 | Stochastic Volatility Laboratory | [Launch Application](https://stochastic-volatility-lab.streamlit.app/) |
-| Monte Carlo Simulator | Local Python application |
+| Monte Carlo Research Laboratory | [Launch Application](https://monte-carlo-research-lab.streamlit.app/) |
 
 Public applications use hypothetical model parameters for educational and computational research.
 
@@ -229,7 +234,7 @@ Specific engineering controls depend on the architecture and requirements of eac
 | Finance Calculator | Financial mathematics | Stable release |
 | Derivatives Pricing Laboratory | Derivatives valuation | Stable release |
 | Stochastic Volatility Laboratory | Stochastic volatility modeling | Stable release |
-| Monte Carlo Research Laboratory | Stochastic simulation | Existing foundation |
+| Monte Carlo Research Laboratory | Stochastic simulation | Stable release |
 | Portfolio Optimization Engine | Mathematical optimization | Planned |
 | Financial Risk Laboratory | Quantitative risk measurement | Planned |
 | Quantitative Factor Research | Statistical factor analysis | Planned |
@@ -272,17 +277,16 @@ Planned projects represent future development objectives.
 flowchart TD
     A[Mathematical Foundations] --> B[Finance Calculator]
     A --> C[Derivatives Pricing Laboratory]
-    A --> D[Monte Carlo Simulator]
+    A --> D[Monte Carlo Research Laboratory]
 
     C --> E[Stochastic Volatility Laboratory]
-    D -.-> F[Monte Carlo Research Laboratory]
 
     A -.-> G[Portfolio Optimization Engine]
     A -.-> H[Financial Risk Laboratory]
     A -.-> I[Quantitative Factor Research]
 
     E -.-> J[Quantitative Research Platform]
-    F -.-> J
+    D -.-> J
     G -.-> J
     H -.-> J
     I -.-> J
