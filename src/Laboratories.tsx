@@ -5,33 +5,11 @@ import {
   growthGraph,
   optionGraph,
   simulationGraph,
-  type Project,
+  previewGraph,
+  previews,
 } from "./models";
+import { names, projects, type Project } from "./catalog";
 
-const projects = {
-  finance: {
-    tab: "Finance Calculator",
-    title: "Compound growth",
-    copy: "See when earnings start to outweigh the money you put in. Change the rate or the monthly deposit and follow the two lines.",
-    note: "$1,000 to start. Deposits arrive at month-end. The annual rate is effective.",
-    repo: "finance-calculator",
-  },
-  derivatives: {
-    tab: "Derivatives Pricing",
-    title: "Pricing an option",
-    copy: "What is time worth in a contract? Compare a European option’s model value today with its payoff at expiration.",
-    note: "$100 strike. The annual risk-free rate is 5% and the continuous dividend yield is 2%.",
-    repo: "derivatives-pricing-lab",
-  },
-  simulation: {
-    tab: "Monte Carlo",
-    title: "A range of outcomes",
-    copy: "Identical assumptions can lead to very different paths. Change the volatility and compare the middle outcome with the outer percentiles.",
-    note: "1,200 paths start at $10,000, with normally distributed annual simple returns averaging 7%. The band spans the 10th to 90th percentiles.",
-    repo: "monte-carlo-simulator",
-  },
-} as const;
-const names = Object.keys(projects) as Project[];
 function fromHash() {
   const key = location.hash.slice(1);
   return names.find((name) => key === name);
@@ -114,6 +92,9 @@ export default function Laboratories({ metadata }: { metadata: Record<string, Me
     [vol, setVol] = useState(25);
   const [sVol, setSVol] = useState(15),
     [seed, setSeed] = useState(11);
+  const [start, setStart] = useState(35), [speed, setSpeed] = useState(2);
+  const [cap, setCap] = useState(40), [target, setTarget] = useState(15);
+  const [regime, setRegime] = useState("All"), [level, setLevel] = useState(97.5);
   const section = useRef<HTMLElement>(null);
   useEffect(() => {
     function sync() {
@@ -122,7 +103,10 @@ export default function Laboratories({ metadata }: { metadata: Record<string, Me
       if (name) {
         setActive(name);
         requestAnimationFrame(() =>
-          section.current?.scrollIntoView({ behavior: "instant" }),
+          {
+            section.current?.scrollIntoView({ behavior: "instant" });
+            document.getElementById("tab-" + name)?.focus({ preventScroll: true });
+          },
         );
       }
     }
@@ -155,8 +139,14 @@ export default function Laboratories({ metadata }: { metadata: Record<string, Me
   const graph = useMemo(() => {
     if (active === "finance") return growthGraph(rate, years, monthly);
     if (active === "derivatives") return optionGraph(kind, months, vol);
+    if (active === "volatility")
+      return previewGraph("v/" + start + "/" + speed, 24, "Month", "Month 24 volatility", "Sample path", "Root mean square");
+    if (active === "portfolio")
+      return previewGraph("p/" + cap, target, "Return (%)", "Minimum volatility", "Efficient frontier");
+    if (active === "risk")
+      return previewGraph("r/" + regime, (level - 90) * 2, "Confidence (%)", "Expected shortfall", "ES", "VaR");
     return simulationGraph(sVol, seed);
-  }, [active, rate, years, monthly, kind, months, vol, sVol, seed]);
+  }, [active, rate, years, monthly, kind, months, vol, sVol, seed, start, speed, cap, target, regime, level]);
 
   return (
     <section
@@ -171,7 +161,7 @@ export default function Laboratories({ metadata }: { metadata: Record<string, Me
             The <em>laboratories.</em>
           </h2>
           <p>
-            Explore selected experiments based on Python model outputs. For full
+            Explore interactive experiments based on Python model outputs. For full
             applications, documentation and the development roadmap, see the <a href="#projects">project directory</a>.
           </p>
         </div>
@@ -257,6 +247,31 @@ export default function Laboratories({ metadata }: { metadata: Record<string, Me
                   />
                 </>
               )}
+              {active === "volatility" && (
+                <>
+                  <Range label="Initial volatility" min={10} max={50} step={5}
+                    value={start} set={setStart} format={v => v + "%"} />
+                  <Choices label="Reversion speed" values={[0.5, 1, 2, 4]}
+                    value={speed} set={setSpeed} />
+                </>
+              )}
+              {active === "portfolio" && (
+                <>
+                  <Range label="Weight cap" min={25} max={60} step={5}
+                    value={cap} set={setCap} format={v => v + "%"} />
+                  <Range label="Return target" min={0} max={30}
+                    value={target} set={setTarget}
+                    format={i => previews["p/" + cap][i][0].toFixed(2) + "%"} />
+                </>
+              )}
+              {active === "risk" && (
+                <>
+                  <Choices label="Regime" values={["All", "Calm", "Stress"]}
+                    value={regime} set={setRegime} />
+                  <Range label="Confidence" min={90} max={99.5} step={0.5}
+                    value={level} set={setLevel} format={v => v + "%"} />
+                </>
+              )}
               {active === "simulation" && (
                 <>
                   <Range
@@ -295,7 +310,7 @@ export default function Laboratories({ metadata }: { metadata: Record<string, Me
               )}
             </div>
           </div>
-          <Plot graph={graph} />
+          <Plot key={"chart-" + active} graph={graph} />
         </div>
       </div>
     </section>

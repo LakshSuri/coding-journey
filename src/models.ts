@@ -6,7 +6,8 @@ export { default as research } from "./data/research.json";
 const growth: Record<string, number[][]> = growthSource;
 const options: Record<string, number[]> = optionSource;
 const simulation: Record<string, number[][]> = simulationSource;
-export type Project = "finance" | "derivatives" | "simulation";
+import samples from "./data/previews.json";
+export const previews: Record<string, number[][]> = samples;
 export type Series = {
   label: string;
   values: number[];
@@ -20,6 +21,8 @@ export type Graph = {
   unit: string;
   title: string;
   focus: string;
+  mark?: number;
+  curve?: string;
   band?: [number, number];
 };
 export const colors = { orange: "#ff925f", mint: "#a5d5bd", blue: "#95bbed" };
@@ -115,5 +118,22 @@ export function simulationGraph(volatility: number, seed: number): Graph {
         values: rows.map((r) => r[2]),
       },
     ],
+  };
+}
+
+export function previewGraph(
+  key: string, mark: number, xLabel: string, focus: string, label: string, reference?: string,
+): Graph {
+  const rows = previews[key];
+  const series: Series[] = [
+    { label, color: colors.orange, values: rows.map(r => r[1]) },
+  ];
+  if (reference) series.push({
+    label: reference, color: colors.mint, dash: "5 5", values: rows.map(r => r[2]),
+  });
+  return {
+    x: rows.map(r => r[0]), xLabel, focus, series, mark, curve: key,
+    unit: key.startsWith("r/") ? "Loss (%)" : "Volatility (%)",
+    title: label + " by " + xLabel.replace(" (%)", "").toLowerCase(),
   };
 }

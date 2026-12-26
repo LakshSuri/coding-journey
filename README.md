@@ -39,6 +39,8 @@ python3 tools/export_models.py
 
 The growth chart scales exported unit-principal and unit-deposit curves to the selected monthly deposit. The pricing chart uses European option values at a $100 strike. The Monte Carlo study uses 1,200 paths for each of three fixed seeds.
 
+The other three previews show Heston volatility, constrained frontiers and historical tail losses. Place `stochastic-volatility-lab`, `portfolio-optimization-engine` and `financial-risk-lab` alongside this checkout. To rebuild their data, run `../portfolio-optimization-engine/.venv/bin/python tools/export_previews.py`. The website uses the committed data and requires no Python runtime.
+
 ## Overview
 
 | Stable Software Releases | Recorded Tests Across Released Projects | Public Research Applications |
@@ -75,7 +77,7 @@ A financial mathematics laboratory for compound growth, periodic contributions, 
 | Validation | 225 recorded passing tests |
 | Stable release | v1.0.0 |
 
-**[Repository](https://github.com/LakshSuri/finance-calculator) · [Live Application](https://finance-research-lab.streamlit.app/) · [Documentation](https://github.com/LakshSuri/finance-calculator/blob/main/README.md) · [Example Dataset](https://github.com/LakshSuri/finance-calculator/tree/main/examples) · [Release](https://github.com/LakshSuri/finance-calculator/releases/tag/v1.0.0)**
+**[Repository](https://github.com/LakshSuri/finance-calculator) · [Live Application](https://finance-research-lab.streamlit.app/) · [Documentation](https://github.com/LakshSuri/finance-calculator/blob/main/README.md) · [Technical Report](https://github.com/LakshSuri/finance-calculator/blob/main/research/technical_report.md) · [Example Dataset](https://github.com/LakshSuri/finance-calculator/tree/main/examples) · [Release](https://github.com/LakshSuri/finance-calculator/releases/tag/v1.0.0)**
 
 ### Derivatives Pricing Laboratory
 

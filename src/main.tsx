@@ -7,7 +7,7 @@ import "@fontsource/ibm-plex-mono/latin-400.css";
 import "@fontsource/instrument-serif/latin-400-italic.css";
 import Surface from "./Surface";
 import Laboratories from "./Laboratories";
-import PortfolioDirectory, { usePortfolioMetadata } from "./PortfolioDirectory";
+import PortfolioDirectory, { totals, usePortfolioMetadata } from "./PortfolioDirectory";
 import { research } from "./models";
 import "./style.css";
 
@@ -183,16 +183,16 @@ function App() {
         </main>
         <div className="wrap metric-strip" aria-label="Portfolio at a glance">
           <div>
-            <strong>03</strong>
-            <span>Featured research projects</span>
+            <strong>{String(totals.previews).padStart(2, '0')}</strong>
+            <span>Interactive previews</span>
           </div>
           <div>
-            <strong>05</strong>
-            <span>Pricing studies</span>
+            <strong>{totals.tests.toLocaleString('en-US')}</strong>
+            <span>Recorded tests</span>
           </div>
           <div>
-            <strong>2,958</strong>
-            <span>Recorded observations</span>
+            <strong>{String(totals.apps).padStart(2, '0')}</strong>
+            <span>Public applications</span>
           </div>
         </div>
       </div>

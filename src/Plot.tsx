@@ -12,7 +12,7 @@ function tickStep(maximum: number, count: number) {
 
 function download(graph: Graph) {
   const rows = [
-    [graph.xLabel, ...graph.series.map((s) => s.label)],
+    [graph.xLabel, ...graph.series.map((s) => s.label + (graph.unit === "USD" ? "" : " (%)"))],
     ...graph.x.map((x, i) => [
       x,
       ...graph.series.map((s) => s.values[i].toFixed(6)),
@@ -69,7 +69,6 @@ export default function Plot({ graph }: { graph: Graph }) {
     };
   }, []);
   useEffect(() => {
-    select(null);
     if (reduced || !seen) {
       setProgress(reduced ? 1 : 0);
       return;
@@ -85,7 +84,8 @@ export default function Plot({ graph }: { graph: Graph }) {
     }
     frame = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(frame);
-  }, [graph, replay, reduced, seen]);
+  }, [graph.curve ?? graph, replay, reduced, seen]);
+  useEffect(() => select(null), [graph, replay]);
 
   const h = 236,
     left = 47,
@@ -109,7 +109,9 @@ export default function Plot({ graph }: { graph: Graph }) {
   const rawIndex = progress * last;
   const moving = Math.min(last, Math.floor(rawIndex));
   const tracing = seen && progress < 1;
-  const resting = graph.xLabel.startsWith("Spot") ? graph.x.indexOf(100) : last;
+  const resting = graph.mark ?? (graph.xLabel.startsWith("Spot") ? graph.x.indexOf(100) : last);
+  const value = (n: number) => graph.unit === "USD" ? money(n, 2) : n.toFixed(2) + "%";
+  const axis = (n: number) => Number(n.toFixed(2));
   const inspected = selected === null ? null : Math.min(selected, last);
   const reading = inspected ?? (tracing ? moving : resting);
   const indexAt = (clientX: number) => {
@@ -123,7 +125,8 @@ export default function Plot({ graph }: { graph: Graph }) {
     );
   };
   const xText = (n: number) =>
-    graph.xLabel.startsWith("Spot") ? "Spot " + money(n) : "Year " + n;
+    graph.xLabel.startsWith("Spot") ? "Spot " + money(n) : graph.xLabel.replace(" (%)", "") + " " + axis(n) +
+      (graph.xLabel.endsWith("(%)") ? "%" : "");
   const ticksX = Array.from(
     new Set(
       Array.from({ length: width < 400 ? 4 : 5 }, (_, i) =>
@@ -161,7 +164,7 @@ export default function Plot({ graph }: { graph: Graph }) {
                 : graph.focus}
           </span>
           <strong className="plot-value">
-            {money(primary.values[reading], 2)}
+            {value(primary.values[reading])}
           </strong>
         </div>
         {!reduced && (
@@ -198,7 +201,7 @@ export default function Plot({ graph }: { graph: Graph }) {
                 borderTopStyle: s.dash ? "dashed" : "solid",
               }}
             />
-            {s.label}
+            {s.label}{graph.mark !== undefined && " · " + value(s.values[inspected ?? resting])}
           </span>
         ))}
       </div>
@@ -217,7 +220,7 @@ export default function Plot({ graph }: { graph: Graph }) {
           xText(graph.x[reading]) +
           ", " +
           graph.series
-            .map((s) => s.label + " " + money(s.values[reading], 2))
+            .map((s) => s.label + " " + value(s.values[reading]))
             .join(", ")
         }
         onKeyDown={key}
@@ -269,7 +272,7 @@ export default function Plot({ graph }: { graph: Graph }) {
           ))}
           {ticksX.map((i) => (
             <text key={i} x={px(i)} y={bottom + 18} textAnchor="middle">
-              {graph.x[i]}
+              {axis(graph.x[i])}
             </text>
           ))}
           <g clipPath={`url(#${clip})`}>
@@ -323,7 +326,7 @@ export default function Plot({ graph }: { graph: Graph }) {
               fill={primary.color}
             />
           )}
-          {inspected !== null && (
+          {(inspected !== null || (!tracing && graph.mark !== undefined)) && (
             <g>
               <line
                 x1={px(reading)}
@@ -367,7 +370,7 @@ export default function Plot({ graph }: { graph: Graph }) {
             {graph.series.map((s) => (
               <span key={s.label}>
                 {s.label}
-                <em>{money(s.values[reading], 2)}</em>
+                <em>{value(s.values[reading])}</em>
               </span>
             ))}
           </div>
@@ -393,9 +396,9 @@ export default function Plot({ graph }: { graph: Graph }) {
               <tbody>
                 {graph.x.map((x, i) => (
                   <tr key={x}>
-                    <th scope="row">{x}</th>
+                    <th scope="row">{axis(x)}</th>
                     {graph.series.map((s) => (
-                      <td key={s.label}>{money(s.values[i], 2)}</td>
+                      <td key={s.label}>{value(s.values[i])}</td>
                     ))}
                   </tr>
                 ))}

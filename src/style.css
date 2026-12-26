@@ -424,7 +424,8 @@ nav .github:hover {
 }
 .lab-tabs {
   display: flex;
-  gap: clamp(0.8rem, 3.7vw, 4rem);
+  justify-content: space-between;
+  gap: 0 0.7rem;
   border-bottom: 1px solid #c8c8bc;
   margin-top: 2.2rem;
 }
@@ -1124,3 +1125,43 @@ nav .github:hover {
 }
 
 .footer-inner > .brand { margin-right: auto; }
+
+.tab-icon.volatility {
+  border-radius: 50% 0;
+  transform: rotate(45deg);
+}
+.tab-icon.portfolio {
+  box-shadow: inset 4px 0 currentColor;
+}
+.tab-icon.risk {
+  border-radius: 50%;
+  border-left: 5px solid currentColor;
+}
+.directory-links a {
+  white-space: nowrap;
+}
+.choice-control, .source-links {
+  flex-wrap: wrap;
+  row-gap: .35rem;
+}
+@media (max-width: 1230px) {
+  .lab-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 1rem;
+    border: 0;
+  }
+  .lab-tabs button {
+    border-bottom: 1px solid #c8c8bc;
+    text-align: left;
+  }
+}
+@media (max-width: 620px) {
+  .lab-tabs {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 .65rem;
+  }
+  .lab-tabs button {
+    padding: .6rem 0;
+  }
+}
