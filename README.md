@@ -4,7 +4,7 @@ The central portfolio hub documenting the study and application of programming, 
 
 The portfolio develops progressively from foundational mathematical applications toward integrated quantitative research infrastructure.
 
-**[Interactive Portfolio](https://lakshsuri.github.io/coding-journey/) · [GitHub Profile](https://github.com/LakshSuri) · [Finance Calculator](https://github.com/LakshSuri/finance-calculator) · [Derivatives Pricing Laboratory](https://github.com/LakshSuri/derivatives-pricing-lab) · [Stochastic Volatility Laboratory](https://github.com/LakshSuri/stochastic-volatility-lab) · [Monte Carlo Research Laboratory](https://github.com/LakshSuri/monte-carlo-simulator)**
+**[Interactive Portfolio](https://lakshsuri.github.io/coding-journey/) · [GitHub Profile](https://github.com/LakshSuri) · [Finance Calculator](https://github.com/LakshSuri/finance-calculator) · [Derivatives Pricing Laboratory](https://github.com/LakshSuri/derivatives-pricing-lab) · [Stochastic Volatility Laboratory](https://github.com/LakshSuri/stochastic-volatility-lab) · [Monte Carlo Research Laboratory](https://github.com/LakshSuri/monte-carlo-simulator) · [Portfolio Optimization Engine](https://github.com/LakshSuri/portfolio-optimization-engine)**
 
 ## Interactive Portfolio
 
@@ -43,7 +43,7 @@ The growth chart scales exported unit-principal and unit-deposit curves to the s
 
 | Stable Software Releases | Recorded Tests Across Released Projects | Public Research Applications |
 |:---:|:---:|:---:|
-| 4 | 818 | 4 |
+| 5 | 937 | 5 |
 
 These metrics summarize the recorded validation coverage and published applications of the current portfolio.
 
@@ -135,6 +135,19 @@ Compare three estimators against an analytical benchmark and explore how jumps, 
 
 **[Repository](https://github.com/LakshSuri/monte-carlo-simulator) · [Live Application](https://monte-carlo-research-lab.streamlit.app/) · [Technical Report](https://github.com/LakshSuri/monte-carlo-simulator/blob/main/research/technical_report.md) · [Documentation](https://github.com/LakshSuri/monte-carlo-simulator#readme) · [Release](https://github.com/LakshSuri/monte-carlo-simulator/releases/tag/v1.0.0)**
 
+### Portfolio Optimization Engine
+
+Explore how weight limits and covariance estimates affect the efficient frontier. Compare bootstrap allocations and rolling results on synthetic data.
+
+| Component | Details |
+|---|---|
+| Stable release | v1.0.0 |
+| Application | Eight interactive workspaces |
+| Research | Six datasets and six figures |
+| Validation | 119 recorded passing tests |
+
+**[Repository](https://github.com/LakshSuri/portfolio-optimization-engine) · [Live Application](https://portfolio-optimization-research-lab.streamlit.app/) · [Technical Report](https://github.com/LakshSuri/portfolio-optimization-engine/blob/v1.0.0/research/technical_report.md) · [Documentation](https://github.com/LakshSuri/portfolio-optimization-engine#readme) · [Release](https://github.com/LakshSuri/portfolio-optimization-engine/releases/tag/v1.0.0)**
+
 ## Research Applications
 
 | Application | Availability |
@@ -143,6 +156,7 @@ Compare three estimators against an analytical benchmark and explore how jumps, 
 | Derivatives Pricing Laboratory | [Launch Application](https://derivatives-research-lab.streamlit.app/) |
 | Stochastic Volatility Laboratory | [Launch Application](https://stochastic-volatility-lab.streamlit.app/) |
 | Monte Carlo Research Laboratory | [Launch Application](https://monte-carlo-research-lab.streamlit.app/) |
+| Portfolio Optimization Engine | [Launch Application](https://portfolio-optimization-research-lab.streamlit.app/) |
 
 Public applications use hypothetical model parameters for educational and computational research.
 
@@ -160,9 +174,9 @@ The portfolio explores mathematical concepts through computational implementatio
 | Financial mathematics | Derivatives valuation and cash-flow modeling |
 | Stochastic processes | Heston variance dynamics |
 | Fourier analysis | Characteristic functions and numerical option valuation |
-| Numerical optimization | Parameter calibration and least-squares fitting |
+| Numerical optimization | Portfolio optimization, parameter calibration and least-squares fitting |
 
-Future development will extend these foundations into portfolio optimization, multivariate statistics, quantitative risk analysis, and empirical factor research.
+Future development will extend these foundations into multivariate statistics, quantitative risk analysis, and empirical factor research.
 
 ## Technical Framework
 
@@ -235,7 +249,7 @@ Specific engineering controls depend on the architecture and requirements of eac
 | Derivatives Pricing Laboratory | Derivatives valuation | Stable release |
 | Stochastic Volatility Laboratory | Stochastic volatility modeling | Stable release |
 | Monte Carlo Research Laboratory | Stochastic simulation | Stable release |
-| Portfolio Optimization Engine | Mathematical optimization | Planned |
+| Portfolio Optimization Engine | Mathematical optimization | Stable release |
 | Financial Risk Laboratory | Quantitative risk measurement | Planned |
 | Quantitative Factor Research | Statistical factor analysis | Planned |
 | Quantitative Research Platform | Integrated research infrastructure | Planned |
@@ -281,7 +295,7 @@ flowchart TD
 
     C --> E[Stochastic Volatility Laboratory]
 
-    A -.-> G[Portfolio Optimization Engine]
+    A --> G[Portfolio Optimization Engine]
     A -.-> H[Financial Risk Laboratory]
     A -.-> I[Quantitative Factor Research]
 
